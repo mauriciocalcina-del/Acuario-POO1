@@ -1,31 +1,56 @@
 package acuario
 
-fun probarSmartDevices() {
-    val tv = SmartTvDevice("Samsung TV", "Entertainment", "TV")
-    val light = SmartLightDevice("Philips Hue", "Lighting", "Light")
+fun construirAcuario() {
+    val acuario1 = Acuario()
+    acuario1.imprimirTamano()
 
-    val smartHome = SmartHome(tv, light)
+    val acuario2 = Acuario(ancho = 25)
+    acuario2.imprimirTamano()
 
-    // Intentamos hacer acciones con el dispositivo apagado
-    smartHome.decreaseTvVolume()        // debe decir "Device is off"
-    smartHome.printSmartTvInfo()        // debe decir "Device is off"
+    val acuario3 = Acuario(largo = 110, alto = 35)
+    acuario3.imprimirTamano()
 
-    // Encendemos dispositivo
-    smartHome.turnOnDevice()            // "Device turned on"
+    val acuario4 = Acuario(numeroDePeces = 29)
+    acuario4.imprimirTamano()
 
-    // Ahora sí podemos usar métodos
-    smartHome.printSmartTvInfo()        // muestra info
-    smartHome.decreaseTvVolume()        // baja volumen
-    smartHome.changeTvChannelToPrevious() // cambia canal
-    smartHome.printSmartTvInfo()        // muestra cambios
+    val torre = TanqueTorre(alto = 40, diametro = 25)
+    torre.imprimirTamano()
+}
 
-    smartHome.printSmartLightInfo()     // muestra brillo
-    smartHome.decreaseLightBrightness() // disminuye brillo
-    smartHome.printSmartLightInfo()     // muestra cambios
+fun construirPeces() {
+    val tiburon = Tiburon()
+    val pezPayaso = PezPayaso()
 
-    println("Device turned on count: ${smartHome.deviceTurnOnCount}")
+    println("Tiburón: color ${tiburon.color}")
+    tiburon.comer()
+
+    println("Pez Payaso: color ${pezPayaso.color}")
+    pezPayaso.comer()
+}
+
+fun probarMascotas() {
+    val perro = Perro("Firulais")
+    val gato = Gato("Michi")
+    val perroDomestico = PerroDomestico("Bobby")
+
+    println("Perro: ${perro.nombre}")
+    perro.sonido()
+
+    println("Gato: ${gato.nombre}")
+    gato.sonido()
+
+    println("Perro Doméstico: ${perroDomestico.nombre}")
+    perroDomestico.sonido()
+    perroDomestico.comer()
 }
 
 fun main() {
-    probarSmartDevices()
+    println("=== ACUARIOS ===")
+    construirAcuario()
+
+    println("\n=== PECES ===")
+    construirPeces()
+
+    println("\n=== MASCOTAS ===")
+    probarMascotas()
 }
